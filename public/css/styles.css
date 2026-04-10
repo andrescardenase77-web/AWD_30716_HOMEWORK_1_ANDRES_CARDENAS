@@ -1,0 +1,35 @@
+body {
+    background-color: #f0f0f0; 
+}
+
+header {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    color: #333333;
+}
+
+.main_panel {
+    background-color: #ffffff;
+    border: 1px solid #cccccc; 
+    border-radius: 5px;
+    padding: 2rem;
+}
+
+.main_panel h2 {
+    color: #333333;
+    margin-bottom: 1.5rem;
+}
+
+.table-responsive {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+footer {
+    margin-top: 3rem;
+    padding: 1rem 0;
+    color: #555555;
+}

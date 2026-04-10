@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Estudiantes</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./public/css/styles.css">
+</head>
+
+<body>
+
+    <header class="container text-center">
+        <h1>Sistema Web de Gestión de Estudiantes</h1>
+    </header>
+
+    <main class="container">
+
+        <div class="row mb-4 main_panel">
+            <div class="col-12 col-md-6 col-lg-6 mb-4 mb-md-0">
+                <h2>Ingresar Estudiante</h2>
+                <form id="student_form">
+                    <div class="mb-3">
+                        <label for="txt_name" class="form-label">Nombre del Estudiante</label>
+                        <input type="text" 
+                            class="form-control" 
+                            id="txt_name" 
+                            aria-describedby="helpId"
+                            pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]+$"
+                            placeholder="Andres" required/>
+                        <small class="text-muted">Ingrese solo letras</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txt_grade" class="form-label">Nota del Estudiante</label>
+                        <input type="number" id="txt_grade" class="form-control" min="0" max="10" step="0.01"
+                            aria-describedby="passwordHelpInline" placeholder="9.5" required>
+                        <small class="text-muted">Debe ser un número entre 0 y 10</small>
+                    </div>
+
+                    <div class="mb-3 mt-4">
+                        <button type="submit" id="btn_add" class="btn btn-primary w-100 py-2">
+                            Agregar Estudiante
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-borderless table-primary align-middle mb-0">
+                        <thead class="table-light">
+                            <caption class="ps-3 pb-2">
+                                Lista Estudiantes
+                            </caption>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Nota</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-group-divider" id="table_body">
+                            </tbody>
+                        <tfoot>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card text-white bg-primary mb-4">
+                    <div class="card-header">Total de estudiantes</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            El numero total de estudiantes en el curso es de:
+                            <span id="txt_total_students" class="fw-bold fs-5">0</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card text-white bg-success mb-4">
+                    <div class="card-header">Estudiantes Aprobados</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            El numero total de estudiantes aprobados es de:
+                            <span id="txt_approved" class="fw-bold fs-5">0</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card text-white bg-danger mb-4">
+                    <div class="card-header">Estudiantes Reprobados</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            El numero total de estudiantes reprobados es de:
+                            <span id="txt_failed" class="fw-bold fs-5">0</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card text-dark bg-warning mb-4">
+                    <div class="card-header">Estudiantes en Supletorio</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            El numero total de estudiantes en supletorio es de:
+                            <span id="txt_remedial" class="fw-bold fs-5">0</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card text-dark bg-light mb-4">
+                    <div class="card-header">Promedio del Curso</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            El promedio general del curso es:
+                            <span id="txt_average" class="fw-bold fs-5">0.00</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card text-white bg-dark mb-4">
+                    <div class="card-header">Estado del curso</div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            El estado actual del curso es:
+                            <span id="txt_course_status" class="fw-bold fs-5">-</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="container text-center">
+        <p>Elaborado por Andrés Cárdenas</p>
+    </footer>
+
+    <script src="./public/js/script.js"></script>
+</body>
+
+</html>
